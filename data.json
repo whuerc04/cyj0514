@@ -792,8 +792,14 @@
  ],
  "title": "cyj0514",
  "sub": "E-mail : choi040514@gmail.com",
- "shoots": [],
+ "shoots": [
+  {
+   "id": "179621027786916od",
+   "name": "서울코믹월드 WINTER (토)",
+   "items": []
+  }
+ ],
  "ordered": true,
- "rev": 1796210255564,
+ "rev": 1796210278330,
  "xid": "1787885505570553861"
 }
