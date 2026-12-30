@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://raw.githubusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://api.github.com https://raw.githubusercontent.com; manifest-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>cyj0514 포트폴리오</title>
 <meta name="theme-color" content="#02030a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="cyj0514">
@@ -147,6 +147,16 @@ footer{scroll-snap-align:end}
 @media(min-width:801px){.show{margin:0}.sl{inset:0}.sl .fg{transform-origin:right center}
 .slbar{right:auto;left:0;bottom:24px;height:auto;width:200px;flex-wrap:wrap;justify-content:flex-start}.slcap{flex-basis:100%;margin:0 0 4px}}
 @media(max-width:800px){.sl .fg{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}}
+/* v37: 사진 정보를 사진 오른쪽 아래에 */
+.sl{inset:0}
+.sl .slcap{position:absolute;right:12px;bottom:12px;max-width:min(70%,calc(100cqh * var(--ar,.667) * .65));padding:7px 12px;border-radius:6px;white-space:pre-line;text-align:right;font-size:14px;font-weight:500;line-height:1.45;overflow-wrap:anywhere;color:#fff;background:rgba(5,8,18,.62);text-shadow:none;margin:0;pointer-events:none}
+.sl .slcap.dark{color:#0b1020;background:rgba(255,255,255,.74)}
+.sl .slcap[hidden]{display:none}
+@media(max-width:800px){.sl .slcap{right:calc((100cqw - min(100cqw,100cqh * var(--ar,.667))) / 2 + 10px);bottom:calc((100cqh - min(100cqh,100cqw / var(--ar,.667))) / 2 + 10px)}}
+/* v38: 바로가기 버튼은 좁은 화면에서도 양옆으로 */
+#home .hero{container-type:inline-size}
+.hero-links{display:flex;flex-wrap:nowrap;gap:8px}
+#home .hero-links .btn{margin:0;white-space:nowrap;text-align:center;font-size:clamp(11px,4.4cqw,16px);padding:10px clamp(6px,3.4cqw,18px)}
 @media(prefers-reduced-motion:reduce){.sl,.sl.on,.sl .fg,.sl.on .fg{transition:none;transform:none}}
 </style></head><body>
 <div data-shell id="bgv" aria-hidden="true">
@@ -166,10 +176,9 @@ footer{scroll-snap-align:end}
  <div class="hero-links"><a class="btn p" id="xlink" href="https://x.com/cyj_0514" target="_blank" rel="noopener noreferrer">트위터 바로가기</a> <a class="btn" id="xdm" href="https://x.com/cyj_0514" target="_blank" rel="noopener noreferrer">트위터 DM 바로가기</a></div>
  </div>
  <div class="show" id="show" role="region" aria-label="코스 사진 슬라이드쇼">
-  <div class="sl" tabindex="-1"><img class="fg" alt=""></div>
-  <div class="sl" tabindex="-1"><img class="fg" alt=""></div>
+  <div class="sl" tabindex="-1"><img class="fg" alt=""><span class="slcap" hidden></span></div>
+  <div class="sl" tabindex="-1"><img class="fg" alt=""><span class="slcap" hidden></span></div>
   <div class="slempty" id="slempty">불러오는 중…</div>
-  <div class="slbar" id="slbar" hidden><div class="slcap" id="slcap"></div></div>
  </div>
 </section>
 <section id="cal">
@@ -233,7 +242,7 @@ footer{scroll-snap-align:end}
 <div class="msg" id="abmsg" style="margin:6px 0 12px"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="dl" type="button">데이터 파일(data.json) 내려받기</button><button class="btn" id="ghc" type="button">GitHub 자동 저장 연결 (선택)</button><button class="btn" id="dd" type="button">변경 취소</button></div>
 <form id="xidf" style="margin-top:16px;grid-template-columns:minmax(0,1fr) auto;align-items:end"><label>트위터 DM 바로가기용 숫자 ID<input id="xid" inputmode="numeric" autocomplete="off" placeholder="예: 1234567890123456789"></label><button class="btn sm" type="submit">저장</button></form><div class="msg" id="xidmsg">숫자 ID를 저장하면 "트위터 DM 바로가기"가 메시지 작성 화면으로 바로 열려요. 비워 두면 프로필로 이동해요.</div></div>
-<footer data-shell>cyj0514 <button id="adm" type="button">관리자</button><button id="inst" type="button" hidden>앱 설치</button> <span style="opacity:.45;font-size:12px">v36</span></footer>
+<footer data-shell>cyj0514 <button id="adm" type="button">관리자</button><button id="inst" type="button" hidden>앱 설치</button> <span style="opacity:.45;font-size:12px">v39</span></footer>
 <div data-shell class="lb" id="lb" hidden>
 <div class="lbbody"><div id="lbs" class="lbs"></div><aside id="lbi" class="lbinfo" hidden></aside></div>
 <button class="lbn prev" id="lbp" type="button" aria-label="이전 사진">‹</button><button class="lbn next" id="lbx" type="button" aria-label="다음 사진">›</button>
@@ -281,6 +290,12 @@ function slStep(d){if(!SL.list.length)return;
  if(d<0){if(SL.pos<=0)return slSchedule();SL.pos--}
  else{if(SL.pos>=SL.hist.length-1){if(!SL.queue.length){SL.queue=slShuffle(SL.list);const last=SL.hist[SL.hist.length-1];if(SL.queue.length>1&&SL.queue[SL.queue.length-1]===last)SL.queue.unshift(SL.queue.pop())}SL.hist.push(SL.queue.pop());if(SL.hist.length>50)SL.hist.shift()}SL.pos=Math.min(SL.pos+1,SL.hist.length-1)}
  slShow(SL.hist[SL.pos])}
+/* 사진 정보: 글자가 놓이는 자리의 밝기를 재서 글자색을 골라요 */
+function slCaption(el,im,i){const c=el.querySelector('.slcap'),lines=[[i.character,i.genre].filter(Boolean).join(' / '),i.model].filter(Boolean);
+ c.textContent=lines.join('\n');c.hidden=!lines.length;let bright=false;
+ try{const v=document.createElement('canvas');v.width=v.height=16;const g=v.getContext('2d'),W=im.naturalWidth,H=im.naturalHeight;g.drawImage(im,W*.45,H*.85,W*.55,H*.15,0,0,16,16);
+  const d=g.getImageData(0,0,16,16).data;let sum=0;for(let k=0;k<d.length;k+=4)sum+=.2126*d[k]+.7152*d[k+1]+.0722*d[k+2];bright=sum/256>140}catch(e){}
+ c.classList.toggle('dark',bright)}
 /* 사진을 다 받은 뒤에만 다음 타이머를 시작해요 (느린 인터넷에서 넘기다가 멈추지 않게) */
 function slShow(id){const p=photos.find(x=>x.id===id);if(!p)return;const tk=++SL.token;
  clearTimeout(SL.timer);clearTimeout(SL.guard);SL.loading=true;
@@ -294,12 +309,11 @@ function slShow(id){const p=photos.find(x=>x.id===id);if(!p)return;const tk=++SL
   fg.src=im.src;fg.alt=i.character||'코스 사진';
   el.style.setProperty('--ar',(im.naturalWidth/im.naturalHeight).toFixed(4));
   layers[SL.layer].classList.remove('on');el.classList.add('on');SL.layer=n;
-  $('#slcap').textContent=[[i.character,i.genre].filter(Boolean).join(' / '),i.model].filter(Boolean).join('  ');
+  slCaption(el,im,i);
   fg.onclick=()=>openLb(p,SL.list.map(k=>photos.find(x=>x.id===k)).filter(Boolean));slSchedule()};
  im.src=fullOf(p)}
 function drawShow(){const list=photos.filter(p=>p.cat==='코스'&&!(p.w>p.h)).map(p=>p.id),key=list.join();
  $('#slempty').hidden=!!list.length;$('#slempty').textContent=loaded?'코스 사진을 올리면 여기에 나와요.':'불러오는 중…';
- $('#slbar').hidden=!list.length;
  if(key===SL.key)return;SL.key=key;SL.list=list;SL.queue=[];SL.hist=[];SL.pos=-1;SL.token++;SL.loading=false;clearTimeout(SL.timer);clearTimeout(SL.guard);
  if(!list.length){document.querySelectorAll('.sl').forEach(l=>l.classList.remove('on'));return}
  slStep(1)}
