@@ -205,6 +205,24 @@
  ],
  "photos": [
   {
+   "id": "my9sob3ndjr-0",
+   "sig": "MEITU_20261222_234944054.jpg|229794|1798614518318",
+   "cat": "코스",
+   "sub": "행사",
+   "w": 1068,
+   "h": 1600,
+   "info": {
+    "date": "",
+    "event": "[행사] 서울코믹월드 339",
+    "model": "@_write_ere",
+    "genre": "명조",
+    "character": "구원"
+   },
+   "ts": 1798614568616,
+   "f": "photos/my9sob3ndjr-0.webp",
+   "t": "photos/thumb/my9sob3ndjr-0.webp"
+  },
+  {
    "id": "my9ske5phlw-0",
    "sig": "6be249f7-d122-429d-8545-2f6fa6931d76.jpeg|2463032|1798614069170",
    "cat": "코스",
@@ -982,6 +1000,6 @@
   }
  ],
  "ordered": true,
- "rev": 1798614386443,
+ "rev": 1798614569075,
  "xid": "1787885505570553861"
 }
