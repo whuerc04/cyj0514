@@ -205,6 +205,24 @@
  ],
  "photos": [
   {
+   "id": "my9stqlo8pb-0",
+   "sig": "1797473923592.jpg|757693|1798614740638",
+   "cat": "코스",
+   "sub": "행사",
+   "w": 1068,
+   "h": 1600,
+   "info": {
+    "date": "2026-12-12",
+    "event": "[행사] 서울코믹월드 WINTER",
+    "model": "@Vibia_00",
+    "genre": "원신",
+    "character": "산드로네"
+   },
+   "ts": 1798614822023,
+   "f": "photos/my9stqlo8pb-0.webp",
+   "t": "photos/thumb/my9stqlo8pb-0.webp"
+  },
+  {
    "id": "my9sob3ndjr-0",
    "sig": "MEITU_20261222_234944054.jpg|229794|1798614518318",
    "cat": "코스",
@@ -1000,6 +1018,6 @@
   }
  ],
  "ordered": true,
- "rev": 1798614569075,
+ "rev": 1798614822438,
  "xid": "1787885505570553861"
 }
